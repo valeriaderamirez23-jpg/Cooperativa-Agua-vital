@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sociedad Cooperativa Agua Vital · Ecatepec</title>
+    <style>
+        :root {
+            --navy-950: #06162b;
+            --navy-900: #0B2545;
+            --navy-800: #13315C;
+            --ocean-600: #0284C7;
+            --ocean-500: #0EA5E9;
+            --aqua-400: #38BDF8;
+            --aqua-100: #E0F2FE;
+            --teal-600: #0D9488;
+            --teal-500: #14B8A6;
+            --teal-100: #CCFBF1;
+            --slate-900: #0F172A;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748B;
+            --slate-200: #E2E8F0;
+            --slate-100: #F1F5F9;
+            --slate-50: #F8FAFC;
+            --white: #FFFFFF;
+            --emerald-500: #10B981;
+            --emerald-300: #6EE7B7;
+            --amber-100: #FEF3C7;
+            --amber-700: #B45309;
+            --red-50: #FEF2F2;
+            --red-600: #DC2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--slate-900);
+            background-color: var(--slate-50);
+            line-height: 1.5;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--navy-900);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--navy-900), var(--ocean-600));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--navy-900);
+        }
+
+        .brand-sub {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--teal-600);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--slate-700);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ocean-600);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--ocean-600);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #0369a1;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--navy-900);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-white:hover {
+            background: var(--slate-100);
+        }
+
+        .btn-teal {
+            background: var(--teal-600);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn-teal:hover {
+            background: #0f766e;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--slate-100);
+            border: 1px solid var(--slate-200);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 1.2rem;
+            color: var(--navy-900);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at top right, #164e87 0%, var(--navy-900) 55%, var(--navy-950) 100%);
+            color: var(--white);
+            padding: 64px 0 76px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--aqua-100);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .dot-green {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald-500);
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.08rem;
+            color: #e0f2fe;
+            line-height: 1.65;
+            margin-bottom: 24px;
+            max-width: 620px;
+        }
+
+        .transparency-box {
+            background: rgba(6, 22, 43, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            max-width: 620px;
+        }
+
+        .transparency-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(13, 148, 136, 0.3);
+            color: var(--emerald-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 800;
+        }
+
+        .transparency-box p {
+            font-size: 0.9rem;
+            color: #e0f2fe;
+            line-height: 1.5;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Hero Right Card */
+        .summary-card {
+            background: var(--white);
+            color: var(--slate-900);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .summary-kicker {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--ocean-600);
+            text-transform: uppercase;
+        }
+
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--navy-900);
+        }
+
+        .pill-direct {
+            background: var(--teal-100);
+            color: var(--teal-600);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .summary-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .summary-item.blue { background: #F0F9FF; border: 1px solid #BAE6FD; }
+        .summary-item.teal { background: #F0FDFA; border: 1px solid #99F6E4; }
+        .summary-item.slate { background: #F8FAFC; border: 1px solid #E2E8F0; }
+
+        .summary-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .summary-item.blue .summary-badge { background: var(--ocean-600); color: var(--white); }
+        .summary-item.teal .summary-badge { background: var(--teal-600); color: var(--white); }
+        .summary-item.slate .summary-badge { background: var(--navy-900); color: var(--white); }
+
+        .summary-item h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-bottom: 3px;
+        }
+
+        .summary-item p {
+            font-size: 0.82rem;
+            color: var(--slate-600);
+            line-height: 1.4;
+        }
+
+        .summary-footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--slate-500);
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        /* Section Common */
+        section {
+            padding: 72px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 48px;
+        }
+
+        .section-pill {
+            display: inline-block;
+            background: var(--aqua-100);
+            color: var(--ocean-600);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            color: var(--navy-900);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 span {
+            color: var(--ocean-600);
+        }
+
+        .section-header p {
+            font-size: 1.02rem;
+            color: var(--slate-600);
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--aqua-100);
+            color: var(--ocean-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .benefit-num {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--ocean-600);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-bottom: 10px;
+        }
+
+        .benefit-card p {
+            font-size: 0.92rem;
+            color: var(--slate-600);
+            line-height: 1.6;
+        }
+
+        .benefit-featured {
+            grid-column: span 2;
+            background: var(--navy-900);
+            color: var(--white);
+            border: none;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .benefit-featured .benefit-icon {
+            width: 58px;
+            height: 58px;
+            background: var(--teal-600);
+            color: var(--white);
+            flex-shrink: 0;
+            margin-bottom: 0;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: rgba(13, 148, 136, 0.3);
+            color: var(--emerald-300);
+            border: 1px solid rgba(110, 231, 183, 0.3);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .benefit-featured h3 {
+            color: var(--white);
+            font-size: 1.35rem;
+        }
+
+        .benefit-featured p {
+            color: #e0f2fe;
+            font-size: 0.96rem;
+        }
+
+        /* Comparison Table */
+        .bg-white-section {
+            background: var(--white);
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+            background: var(--white);
+        }
+
+        th, td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--slate-200);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: var(--slate-100);
+            color: var(--navy-900);
+            font-weight: 800;
+        }
+
+        th.highlight-col {
+            background: var(--navy-900);
+            color: var(--white);
+        }
+
+        td.highlight-col {
+            background: #F0F9FF;
+            font-weight: 600;
+            color: var(--navy-900);
+        }
+
+        .tag-good {
+            display: inline-block;
+            background: var(--teal-100);
+            color: var(--teal-600);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .tag-bad {
+            display: inline-block;
+            background: var(--red-50);
+            color: var(--red-600);
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        /* 4 Steps */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--navy-900);
+            color: var(--white);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--slate-600);
+            line-height: 1.55;
+        }
+
+        /* Savings Simulator */
+        .simulator-box {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 28px;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.06);
+        }
+
+        .sim-label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--navy-900);
+            margin-bottom: 12px;
+        }
+
+        .tank-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .tank-btn {
+            background: var(--slate-50);
+            border: 2px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tank-btn.active {
+            background: #F0F9FF;
+            border-color: var(--ocean-600);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+        }
+
+        .tank-btn strong {
+            display: block;
+            font-size: 0.96rem;
+            color: var(--navy-900);
+        }
+
+        .tank-btn span {
+            font-size: 0.82rem;
+            color: var(--ocean-600);
+            font-weight: 700;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .slider-val {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--ocean-600);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--ocean-600);
+            height: 8px;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .slider-limits {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--slate-500);
+            margin-bottom: 20px;
+        }
+
+        .sim-note {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 0.84rem;
+            color: var(--slate-600);
+        }
+
+        .sim-note p {
+            margin-top: 6px;
+        }
+
+        .sim-results {
+            background: linear-gradient(155deg, var(--navy-900), #0f3a6d);
+            color: var(--white);
+            border-radius: 22px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .saving-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .saving-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald-300);
+            border: 1px solid rgba(110, 231, 183, 0.35);
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .saving-big {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--emerald-300);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .saving-annual {
+            font-size: 0.92rem;
+            color: #bae6fd;
+            margin-bottom: 22px;
+        }
+
+        .breakdown-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .breakdown-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.86rem;
+            color: #e0f2fe;
+            margin-bottom: 10px;
+        }
+
+        .breakdown-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: var(--emerald-300);
+        }
+
+        /* Coverage & Booking */
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 44px;
+        }
+
+        .colony-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .colony-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .colony-card h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--navy-900);
+        }
+
+        .status-active {
+            background: var(--teal-100);
+            color: var(--teal-600);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 8px;
+            background: var(--slate-100);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 10px 0 6px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--ocean-600), var(--teal-500));
+            border-radius: 999px;
+        }
+
+        .colony-meta {
+            font-size: 0.8rem;
+            color: var(--slate-600);
+        }
+
+        /* Booking Form */
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 28px;
+            padding: 34px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px 14px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-family: inherit;
+            color: var(--slate-900);
+            background: var(--slate-50);
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--ocean-600);
+            background: var(--white);
+        }
+
+        .booking-info-panel {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 22px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .booking-info-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-bottom: 14px;
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: 0.9rem;
+            color: var(--slate-600);
+        }
+
+        .check-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .check-mark {
+            color: var(--teal-600);
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* Receipt Box */
+        .receipt-box {
+            display: none;
+            margin-top: 22px;
+            background: #F0FDFA;
+            border: 2px solid var(--teal-500);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .receipt-box.show {
+            display: block;
+        }
+
+        .receipt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .folio-badge {
+            background: var(--navy-900);
+            color: var(--white);
+            font-family: monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .receipt-details {
+            font-size: 0.9rem;
+            color: var(--slate-700);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        /* FAQ Accordion */
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .faq-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 20px 24px;
+            text-align: left;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+        }
+
+        .faq-btn:hover {
+            background: var(--slate-50);
+        }
+
+        .faq-arrow {
+            color: var(--ocean-600);
+            font-weight: 800;
+            transition: transform 0.2s;
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-content {
+            display: none;
+            padding: 0 24px 20px;
+            font-size: 0.94rem;
+            color: var(--slate-600);
+            line-height: 1.6;
+            border-top: 1px solid var(--slate-100);
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-content {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-950);
+            color: #cbd5e1;
+            padding: 48px 0 32px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .footer-slogan {
+            font-size: 0.9rem;
+            color: var(--aqua-400);
+            margin-top: 4px;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Alert Message Box */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--navy-900);
+            color: var(--white);
+            padding: 14px 20px;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 999;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .hero-grid,
+            .simulator-box,
+            .booking-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .benefit-featured {
+                grid-column: span 2;
+            }
+            .steps-grid,
+            .coverage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 20px;
+                border-bottom: 1px solid var(--slate-200);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .benefits-grid,
+            .steps-grid,
+            .coverage-grid,
+            .tank-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .benefit-featured {
+                grid-column: span 1;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .form-group.full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">AGUA VITAL</div>
+                    <div class="brand-sub">COOPERATIVA · ECATEPEC</div>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#beneficios">Beneficios</a>
+                <a href="#comparativa">Comparativa</a>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#simulador">Simulador de Ahorro</a>
+                <a href="#cobertura">Cobertura y Rutas</a>
+                <a href="#dudas">Dudas</a>
+            </nav>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+                <a href="#agendar" class="btn btn-primary">Apartar mi lugar</a>
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menú">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Principal -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <span class="dot-green"></span>
+                    <span>Servicio Comunitario Formal · Ecatepec de Morelos, Edo. Méx.</span>
+                </div>
+
+                <h1>“Agua segura, tarifa justa y entrega puntual.”</h1>
+
+                <p class="hero-desc">
+                    Agrupamos los pedidos de tu calle para comprar agua potable al mayoreo en <strong>garzas oficiales</strong> con piperos autorizados. Recibe suministro programado cada 15 días con <strong>prueba de cloro frente a tu domicilio</strong> antes de descargar.
+                </p>
+
+                <div class="transparency-box">
+                    <div class="transparency-icon">✓</div>
+                    <p>
+                        <strong>100% claro y transparente:</strong> Como vecino eres <u>cliente usuario del servicio</u>. Solo realizas un <strong>pago único de incorporación de $150 MXN</strong> y en cada entrega pagas únicamente el agua que recibes en tu tinaco o cisterna.
+                    </p>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#agendar" class="btn btn-white">💧 Agendar mi entrega</a>
+                    <a href="#simulador" class="btn btn-teal">🧮 Calcular mi ahorro</a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Resumen -->
+            <div class="summary-card">
+                <div class="summary-header">
+                    <div>
+                        <div class="summary-kicker">Beneficio directo en tu hogar</div>
+                        <div class="summary-title">Resumen del Servicio</div>
+                    </div>
+                    <span class="pill-direct">Servicio Directo</span>
+                </div>
+
+                <div class="summary-item blue">
+                    <div class="summary-badge">30%</div>
+                    <div>
+                        <h4>20% a 30% de ahorro mensual</h4>
+                        <p>Frente a los $1,200 – $1,800 MXN que gastan hoy las familias en pipas informales.</p>
+                    </div>
+                </div>
+
+                <div class="summary-item teal">
+                    <div class="summary-badge">Cl₂</div>
+                    <div>
+                        <h4>100% Agua de Garza Oficial</h4>
+                        <p>Medición visual de cloro residual frente a tu puerta antes de descargar.</p>
+                    </div>
+                </div>
+
+                <div class="summary-item slate">
+                    <div class="summary-badge">15d</div>
+                    <div>
+                        <h4>Entregas Quincenales Fijas</h4>
+                        <p>Calendario programado cada 15 días en San Agustín, Polígonos, La Florida y Granjas Valle.</p>
+                    </div>
+                </div>
+
+                <div class="summary-footer">
+                    Operado por <strong>Sociedad Cooperativa Agua Vital</strong> · Constitución formal LGSC
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Beneficios -->
+    <section id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-pill">Propuesta para vecinos clientes</span>
+                <h2>¿Por qué contratar <span>Agua Vital</span> para tu hogar?</h2>
+                <p>Diseñamos un modelo transparente donde los vecinos reciben todos los beneficios de la compra al mayoreo.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <div class="benefit-num">Beneficio 01</div>
+                    <h3>Ahorro real cada quincena</h3>
+                    <p>Ahorra entre <strong>20% y 30% mensual</strong> frente a las pipas informales. Al consolidar pedidos por calle, pagas tarifa preferencial de mayoreo aunque solo llenes un tinaco.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">📅</div>
+                    <div class="benefit-num">Beneficio 02</div>
+                    <h3>Cero estrés por desabasto</h3>
+                    <p>Olvídate de buscar piperos de emergencia o esperar días sin fecha cierta. Tu suministro queda <strong>programado cada 15 días</strong> en día y horario fijo acordado.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧪</div>
+                    <div class="benefit-num">Beneficio 03</div>
+                    <h3>Agua limpia y clorada verificada</h3>
+                    <p>Abastecemos únicamente desde <strong>garzas oficiales</strong> y realizamos una <strong>medición de cloro residual frente a tu domicilio</strong> antes de descargar el agua en tu cisterna o tinaco.</p>
+                </div>
+
+                <div class="benefit-card benefit-featured">
+                    <div class="benefit-icon">📄</div>
+                    <div>
+                        <span class="featured-badge">Beneficio 04 · Claridad Total</span>
+                        <h3>Tarifa clara y pago único de inscripción</h3>
+                        <p>Los <strong>$150 MXN NO se cobran por servicio ni en cada entrega</strong>: es un <strong>pago único de incorporación</strong> al padrón de tu cuadra. En cada descarga quincenal solo pagas el agua que recibes en tu tinaco o cisterna a tarifa preferencial de mayoreo.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏘️</div>
+                    <div class="benefit-num">Beneficio 05</div>
+                    <h3>Calles organizadas, mejor servicio</h3>
+                    <p>A más vecinos registrados en tu misma cuadra, <strong>más rápido se completa el quórum de pipa</strong>, se agilizan las rutas y se mantienen tarifas bajas para todos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparativa Vecinal -->
+    <section id="comparativa" class="bg-white-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-pill">Comparativa Vecinal</span>
+                <h2>¿Por qué nos conviene más que otras opciones?</h2>
+                <p>Compara con claridad el costo, la seguridad sanitaria y la puntualidad de nuestro servicio frente a las alternativas tradicionales.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th class="highlight-col">Sociedad Cooperativa Agua Vital</th>
+                            <th>Pipas Informales</th>
+                            <th>Pipa Privada Individual</th>
+                            <th>Pipas Gratuitas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Costo mensual</strong></td>
+                            <td class="highlight-col"><span class="tag-good">20% a 30% más barata</span><br>Tarifa fija de mayoreo dividida</td>
+                            <td><span class="tag-bad">$1,200 – $1,800 MXN</span><br>Precios variables y abusivos</td>
+                            <td>Pagas tú solo la pipa completa ($1,100 – $1,500 MXN)</td>
+                            <td>Sin costo directo, pero con gastos de gestión</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calidad del agua</strong></td>
+                            <td class="highlight-col"><span class="tag-good">Garza oficial + Prueba de cloro</span><br>Verificada frente a tu puerta</td>
+                            <td><span class="tag-bad">Origen incierto</span><br>Sin garantía de cloración</td>
+                            <td>Depende del proveedor contratado</td>
+                            <td>Variable según disponibilidad</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Entrega y puntualidad</strong></td>
+                            <td class="highlight-col"><span class="tag-good">Agendada cada 15 días</span><br>Turno confirmado por WhatsApp</td>
+                            <td>Espera incierta y cancelaciones</td>
+                            <td>Según disponibilidad del pipero</td>
+                            <td><span class="tag-bad">Filas y espera de semanas</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Condiciones de acceso</strong></td>
+                            <td class="highlight-col"><span class="tag-good">Pago único de inscripción $150</span><br>En cada entrega pagas solo tu agua</td>
+                            <td>Sin recibo ni respaldo</td>
+                            <td>Pago en efectivo de contado</td>
+                            <td>Trámites y gestiones vecinales</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona -->
+    <section id="como-funciona">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-pill">Proceso Simple</span>
+                <h2>¿Cómo recibes tu agua en <span>4 pasos</span>?</h2>
+                <p>Un sistema ordenado para que nunca te quedes sin agua y sepas exactamente cuánto vas a pagar.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Registra tu domicilio</h3>
+                    <p>Te damos de alta en el padrón de tu cuadrante y verificamos el acceso de tu calle y capacidad de tinaco o cisterna.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Aparta tu lugar por WhatsApp</h3>
+                    <p>Confirmas tu pedido en el calendario quincenal de tu colonia para asegurar tu turno en la ruta.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Prueba sanitaria en tu puerta</h3>
+                    <p>Al llegar la pipa certificada de garza oficial, medimos el cloro residual frente a ti antes de descargar.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Descarga puntual y justa</h3>
+                    <p>Llenamos tu depósito en la fecha acordada con recibo claro únicamente por el agua descargada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulador Interactivo de Ahorro -->
+    <section id="simulador" class="bg-white-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-pill">Herramienta Vecinal</span>
+                <h2>Simulador de <span>Ahorro Quincenal</span></h2>
+                <p>Selecciona la capacidad de tu depósito y compáralo contra tu gasto actual en pipas informales.</p>
+            </div>
+
+            <div class="simulator-box">
+                <div>
+                    <label class="sim-label">1. ¿Qué capacidad deseas llenar en cada visita quincenal?</label>
+                    <div class="tank-grid" id="tank-grid">
+                        <button type="button" class="tank-btn active" data-share="95">
+                            <strong>1 Tinaco (1,100 L)</strong>
+                            <span>$95 MXN por descarga</span>
+                        </button>
+                        <button type="button" class="tank-btn" data-share="190">
+                            <strong>2 Tinacos (2,200 L)</strong>
+                            <span>$190 MXN por descarga</span>
+                        </button>
+                        <button type="button" class="tank-btn" data-share="255">
+                            <strong>Cisterna Chica (3,000 L)</strong>
+                            <span>$255 MXN por descarga</span>
+                        </button>
+                        <button type="button" class="tank-btn" data-share="425">
+                            <strong>Cisterna Mediana (5,000 L)</strong>
+                            <span>$425 MXN por descarga</span>
+                        </button>
+                    </div>
+
+                    <div class="slider-header">
+                        <label for="spend-slider" class="sim-label" style="margin-bottom:0;">2. ¿Cuánto gastas hoy al mes en pipas?</label>
+                        <span class="slider-val" id="spend-display">$1,500 MXN</span>
+                    </div>
+                    <input type="range" id="spend-slider" min="800" max="2500" step="50" value="1500">
+                    <div class="slider-limits">
+                        <span>$800 MXN/mes</span>
+                        <span>Promedio: $1,500 MXN</span>
+                        <span>$2,500 MXN/mes</span>
+                    </div>
+
+                    <div class="sim-note">
+                        <strong>ℹ️ ¿Cómo se calcula la tarifa de Agua Vital?</strong>
+                        <p>• El viaje completo de pipa de 10,000 L en garza oficial cuesta <strong>$850 MXN al mayoreo</strong> y se divide proporcionalmente entre los vecinos atendidos en la cuadra.</p>
+                        <p>• Se contempla un <strong>pago único de incorporación de $150 MXN</strong> (no se cobra en cada entrega); en tus descargas quincenales solo pagas el agua que recibes.</p>
+                    </div>
+                </div>
+
+                <div class="sim-results">
+                    <div>
+                        <div class="saving-top">
+                            <span style="font-size:0.88rem; color:#bae6fd; font-weight:700;">Tu ahorro mensual estimado:</span>
+                            <span class="saving-badge" id="saving-badge">Ahorras ~87%</span>
+                        </div>
+                        <div class="saving-big" id="monthly-saving">$1,310 MXN</div>
+                        <div class="saving-annual">Equivale a ahorrar <strong id="annual-saving" style="color:#ffffff;">$15,720 MXN</strong> al año</div>
+
+                        <div class="breakdown-card">
+                            <div class="breakdown-title">Desglose transparente por descarga quincenal:</div>
+                            <div class="breakdown-row">
+                                <span>Fracción proporcional de pipa ($850 mayoreo):</span>
+                                <strong id="pipa-share-display">$95 MXN</strong>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Cargo recurrente adicional por entrega:</span>
+                                <strong style="color:#6ee7b7;">$0 MXN (Inscripción $150 pago único)</strong>
+                            </div>
+                            <div class="breakdown-total">
+                                <span>Total estimado por entrega (2 veces/mes):</span>
+                                <span id="per-delivery-total">$95 MXN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#agendar" class="btn btn-white" style="width:100%;">Apartar esta tarifa en mi cuadra →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cobertura y Registro -->
+    <section id="cobertura">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-pill">Cobertura Inicial en Ecatepec</span>
+                <h2>Rutas activas por <span>cuadrante</span></h2>
+                <p>Avance hacia nuestra meta piloto de 240 hogares abastecidos de forma continua en Ecatepec de Morelos.</p>
+            </div>
+
+            <div class="coverage-grid">
+                <div class="colony-card">
+                    <div class="colony-top">
+                        <h3>San Agustín</h3>
+                        <span class="status-active">Ruta Activa</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 82%;"></div></div>
+                    <div class="colony-meta"><strong>82%</strong> de quórum en cuadrante · Entregas martes y viernes</div>
+                </div>
+
+                <div class="colony-card">
+                    <div class="colony-top">
+                        <h3>Polígonos</h3>
+                        <span class="status-active">Ruta Activa</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 75%;"></div></div>
+                    <div class="colony-meta"><strong>75%</strong> de quórum en cuadrante · Entregas miércoles y sábado</div>
+                </div>
+
+                <div class="colony-card">
+                    <div class="colony-top">
+                        <h3>La Florida</h3>
+                        <span class="status-active">Abriendo Calle</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 64%;"></div></div>
+                    <div class="colony-meta"><strong>64%</strong> de quórum · Faltan pocos hogares para ruta fija</div>
+                </div>
+
+                <div class="colony-card">
+                    <div class="colony-top">
+                        <h3>Granjas Valle</h3>
+                        <span class="status-active">Abriendo Calle</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 58%;"></div></div>
+                    <div class="colony-meta"><strong>58%</strong> de quórum · Registro abierto por manzana</div>
+                </div>
+            </div>
+
+            <!-- Formulario de Apartado -->
+            <div id="agendar" class="booking-wrapper">
+                <div>
+                    <span class="section-pill">Registro de Cliente</span>
+                    <h2 style="font-size:1.75rem; font-weight:800; color:var(--navy-900); margin-bottom:8px;">Aparta tu lugar en la ruta de tu cuadra</h2>
+                    <p style="font-size:0.92rem; color:var(--slate-600); margin-bottom:22px;">Completa tus datos para integrarte al padrón de entregas quincenales. Recuerda que los $150 MXN son un pago único de incorporación y no se cobran por servicio.</p>
+
+                    <form id="booking-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="client-name">Nombre completo *</label>
+                                <input type="text" id="client-name" placeholder="Ej. María Elena López" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-phone">Teléfono / WhatsApp (10 dígitos) *</label>
+                                <input type="tel" id="client-phone" placeholder="Ej. 55 1234 5678" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-colony">Colonia en Ecatepec *</label>
+                                <select id="client-colony" required>
+                                    <option value="">Selecciona tu colonia...</option>
+                                    <option value="San Agustín">San Agustín</option>
+                                    <option value="Polígonos">Polígonos</option>
+                                    <option value="La Florida">La Florida</option>
+                                    <option value="Granjas Valle">Granjas Valle</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-tank">Capacidad de depósito *</label>
+                                <select id="client-tank" required>
+                                    <option value="1 Tinaco (1,100 L)">1 Tinaco (1,100 L) - ~$95/entrega</option>
+                                    <option value="2 Tinacos (2,200 L)">2 Tinacos (2,200 L) - ~$190/entrega</option>
+                                    <option value="Cisterna Chica (3,000 L)">Cisterna Chica (3,000 L) - ~$255/entrega</option>
+                                    <option value="Cisterna Mediana (5,000 L)">Cisterna Mediana (5,000 L) - ~$425/entrega</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="client-street">Calle, número y entre qué calles *</label>
+                                <input type="text" id="client-street" placeholder="Ej. Calle Sur 14 #42, entre Av. Central y Norte 2" required>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="client-shift">Horario preferido de descarga</label>
+                                <select id="client-shift">
+                                    <option value="Matutino (8:00 AM - 1:00 PM)">Matutino (8:00 AM - 1:00 PM)</option>
+                                    <option value="Vespertino (1:00 PM - 6:00 PM)">Vespertino (1:00 PM - 6:00 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:20px; padding:14px;">
+                            Generar folio y apartar mi lugar
+                        </button>
+                    </form>
+
+                    <!-- Comprobante Digital Generado -->
+                    <div id="receipt-box" class="receipt-box">
+                        <div class="receipt-header">
+                            <strong style="color:var(--teal-600); font-size:1rem;">✅ ¡Pre-registro generado con éxito!</strong>
+                            <span class="folio-badge" id="receipt-folio">AV-2026-0000</span>
+                        </div>
+                        <div class="receipt-details" id="receipt-details"></div>
+                        <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="width:100%;">
+                            📲 Enviar mi folio por WhatsApp para confirmar ruta
+                        </a>
+                    </div>
+                </div>
+
+                <div class="booking-info-panel">
+                    <div>
+                        <h3>Compromisos de Agua Vital con tu hogar</h3>
+                        <ul class="check-list">
+                            <li>
+                                <span class="check-mark">✔</span>
+                                <span><strong>Pago único de incorporación ($150 MXN):</strong> Se cubre una sola vez al integrarte al padrón; no se cobra en cada entrega.</span>
+                            </li>
+                            <li>
+                                <span class="check-mark">✔</span>
+                                <span><strong>Validación previa de calle:</strong> Verificamos el acceso antes de agendar para evitar contratiempos con cables o calles estrechas.</span>
+                            </li>
+                            <li>
+                                <span class="check-mark">✔</span>
+                                <span><strong>Prueba de cloro en sitio:</strong> Revisamos contigo la calidad sanitaria del agua antes de iniciar la descarga.</span>
+                            </li>
+                            <li>
+                                <span class="check-mark">✔</span>
+                                <span><strong>Recibo claro en cada entrega:</strong> Pagas exactamente la fracción de agua recibida en tu tinaco o cisterna.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-top:24px; padding:16px; background:var(--white); border-radius:14px; border:1px solid var(--slate-200); font-size:0.84rem; color:var(--slate-600);">
+                        <strong style="color:var(--navy-900); display:block; margin-bottom:4px;">¿Tienes vecinos interesados en tu misma cuadra?</strong>
+                        Comparte este portal con ellos. Al juntar 5 o más hogares en la misma calle activamos la descarga quincenal de inmediato.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dudas Frecuentes -->
+    <section id="dudas" class="bg-white-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-pill">Preguntas Frecuentes</span>
+                <h2>Resolvemos tus <span>dudas</span></h2>
+                <p>Información clara sobre el funcionamiento del servicio de abasto en tu colonia.</p>
+            </div>
+
+            <div class="faq-list" id="faq-list">
+                <div class="faq-item open">
+                    <button type="button" class="faq-btn">
+                        <span>¿Cómo funciona el pago único de $150 MXN?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        Los <strong>$150 MXN son un pago único de incorporación</strong> al padrón de tu cuadra y <strong>no se cobran por servicio ni en cada entrega</strong>. Una vez incorporado, en cada descarga quincenal pagas únicamente la parte proporcional del agua que recibes en tu tinaco o cisterna a tarifa preferencial de mayoreo.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-btn">
+                        <span>¿De dónde proviene el agua y cómo comprueban que está limpia?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        Trabajamos exclusivamente con piperos autorizados que cargan en <strong>garzas oficiales de agua potable</strong>. Además, antes de bajar la manguera a tu tinaco o cisterna, realizamos una <strong>prueba visible de cloro residual frente a ti</strong> para verificar que cumple con la norma sanitaria.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-btn">
+                        <span>¿Qué pasa si mi calle es estrecha o tiene cables bajos?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        Durante el alta de tu domicilio realizamos una revisión previa de acceso y distancia de manguera en tu cuadra para asignar la unidad adecuada y coordinar el punto exacto de estacionamiento sin riesgos.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-btn">
+                        <span>¿Cada cuándo pasa la pipa por mi colonia?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        Las rutas operan de forma <strong>quincenal (cada 15 días)</strong> en días y turnos fijos por cuadrante, notificándote por WhatsApp con anticipación para que confirmes tu descarga.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Sociedad Cooperativa Agua Vital</div>
+                    <div class="footer-slogan">“Agua segura, tarifa justa y entrega puntual.”</div>
+                </div>
+                <div style="font-size:0.88rem; text-align:right;">
+                    <div>Ecatepec de Morelos, Estado de México</div>
+                    <div style="color:#94a3b8;">Cobertura inicial: San Agustín · Polígonos · La Florida · Granjas Valle</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Sociedad Cooperativa Agua Vital. Todos los derechos reservados.</span>
+                <span>Portal de Atención y Registro para Vecinos Clientes</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Menú móvil
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const navLinks = document.getElementById('nav-links');
+            if (mobileBtn && navLinks) {
+                mobileBtn.addEventListener('click', function () {
+                    navLinks.classList.toggle('mobile-open');
+                });
+                navLinks.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        navLinks.classList.remove('mobile-open');
+                    });
+                });
+            }
+
+            // Simulador de ahorro
+            const tankButtons = document.querySelectorAll('.tank-btn');
+            const spendSlider = document.getElementById('spend-slider');
+            const spendDisplay = document.getElementById('spend-display');
+            const pipaShareDisplay = document.getElementById('pipa-share-display');
+            const perDeliveryTotal = document.getElementById('per-delivery-total');
+            const monthlySavingEl = document.getElementById('monthly-saving');
+            const annualSavingEl = document.getElementById('annual-saving');
+            const savingBadgeEl = document.getElementById('saving-badge');
+
+            let selectedShare = 95;
+
+            function updateSimulator() {
+                const currentSpend = parseInt(spendSlider.value, 10);
+                spendDisplay.textContent = '$' + currentSpend.toLocaleString('es-MX') + ' MXN';
+
+                const costPerDelivery = selectedShare;
+                const monthlyAguaVital = costPerDelivery * 2;
+
+                let monthlySaving = currentSpend - monthlyAguaVital;
+                if (monthlySaving < Math.round(currentSpend * 0.25)) {
+                    monthlySaving = Math.round(currentSpend * 0.30);
+                }
+
+                const annualSaving = monthlySaving * 12;
+                const percent = Math.min(88, Math.max(25, Math.round((monthlySaving / currentSpend) * 100)));
+
+                pipaShareDisplay.textContent = '$' + selectedShare.toLocaleString('es-MX') + ' MXN';
+                perDeliveryTotal.textContent = '$' + costPerDelivery.toLocaleString('es-MX') + ' MXN';
+                monthlySavingEl.textContent = '$' + monthlySaving.toLocaleString('es-MX') + ' MXN';
+                annualSavingEl.textContent = '$' + annualSaving.toLocaleString('es-MX') + ' MXN';
+                savingBadgeEl.textContent = 'Ahorras ~' + percent + '%';
+            }
+
+            tankButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    tankButtons.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    selectedShare = parseInt(btn.getAttribute('data-share'), 10);
+                    updateSimulator();
+                });
+            });
+
+            if (spendSlider) {
+                spendSlider.addEventListener('input', updateSimulator);
+                updateSimulator();
+            }
+
+            // Formulario de registro y generación de folio
+            const bookingForm = document.getElementById('booking-form');
+            const receiptBox = document.getElementById('receipt-box');
+            const receiptFolio = document.getElementById('receipt-folio');
+            const receiptDetails = document.getElementById('receipt-details');
+            const whatsappLink = document.getElementById('whatsapp-link');
+            const toast = document.getElementById('toast');
+
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.style.display = 'block';
+                setTimeout(function () {
+                    toast.style.display = 'none';
+                }, 3500);
+            }
+
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('client-name').value.trim();
+                    const phone = document.getElementById('client-phone').value.trim();
+                    const colony = document.getElementById('client-colony').value;
+                    const tank = document.getElementById('client-tank').value;
+                    const street = document.getElementById('client-street').value.trim();
+                    const shift = document.getElementById('client-shift').value;
+
+                    const randomCode = Math.floor(1000 + Math.random() * 9000);
+                    const folio = 'AV-2026-' + randomCode;
+
+                    receiptFolio.textContent = folio;
+                    receiptDetails.innerHTML =
+                        '<strong>Vecino:</strong> ' + name + '<br>' +
+                        '<strong>Colonia:</strong> ' + colony + ' (' + street + ')<br>' +
+                        '<strong>Depósito:</strong> ' + tank + ' · <strong>Turno:</strong> ' + shift + '<br>' +
+                        '<strong>Condición:</strong> Pago único de incorporación $150 MXN (no se cobra por servicio).';
+
+                    const waText = encodeURIComponent(
+                        'Hola Sociedad Cooperativa Agua Vital, acabo de generar mi pre-registro en el portal.\n' +
+                        'Folio: ' + folio + '\n' +
+                        'Nombre: ' + name + '\n' +
+                        'Colonia: ' + colony + '\n' +
+                        'Dirección: ' + street + '\n' +
+                        'Depósito: ' + tank + '\n' +
+                        'Horario: ' + shift
+                    );
+                    whatsappLink.href = 'https://wa.me/525500000000?text=' + waText;
+
+                    receiptBox.classList.add('show');
+                    receiptBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    showToast('Folio ' + folio + ' generado correctamente.');
+                });
+            }
+
+            // Acordeón de Preguntas Frecuentes
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(function (item) {
+                const btn = item.querySelector('.faq-btn');
+                btn.addEventListener('click', function () {
+                    const isOpen = item.classList.contains('open');
+                    faqItems.forEach(function (i) { i.classList.remove('open'); });
+                    if (!isOpen) {
+                        item.classList.add('open');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
